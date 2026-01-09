@@ -9,14 +9,8 @@ export function Opinion({ opinion: { id, title, body, userName, votes } }) {
     const [optimisticVotes, setVotesOptimistically] = useOptimistic(
         votes,
         (prev, mode) => {
-            if (mode === 'up') {
-                prev++
-            }
-
-            if (mode === 'down') {
-                prev--
-            }
-
+            if (mode === 'up') return prev + 1
+            if (mode === 'down') return prev - 1
             return prev
         }
     )
@@ -31,63 +25,61 @@ export function Opinion({ opinion: { id, title, body, userName, votes } }) {
         await downvoteOpinion(id)
     }
 
-    const [upvoteState, upvoteFormAction, isUpvotePending] =
-        useActionState(upvoteAction)
+    const [upvoteState, upvoteFormAction, isUpvotePending] = useActionState(
+        upvoteAction,
+        null
+    )
     const [downvoteState, downvoteFormAction, isDownvotePending] =
-        useActionState(downvoteAction)
+        useActionState(downvoteAction, null)
 
     return (
         <article>
-            <header>
-                <h3>{title}</h3>
-                <p>Shared by {userName}</p>
-            </header>
-            <p>{body}</p>
-            <form className='votes'>
-                <button
-                    formAction={upvoteFormAction}
-                    disabled={isUpvotePending}
-                >
-                    <svg
-                        xmlns='http://www.w3.org/2000/svg'
-                        width='24'
-                        height='24'
-                        viewBox='0 0 24 24'
-                        fill='none'
-                        stroke='currentColor'
-                        strokeWidth='2'
-                        strokeLinecap='round'
-                        strokeLinejoin='round'
-                    >
-                        <rect width='18' height='18' x='3' y='3' rx='2' />
-                        <path d='m16 12-4-4-4 4' />
-                        <path d='M12 16V8' />
-                    </svg>
-                </button>
+            {/* Left Column: Voting */}
+            <div className='vote-container'>
+                <form action={upvoteFormAction}>
+                    <button disabled={isUpvotePending} type='submit'>
+                        <svg
+                            xmlns='http://www.w3.org/2000/svg'
+                            viewBox='0 0 24 24'
+                            fill='none'
+                            stroke='currentColor'
+                            strokeLinecap='round'
+                            strokeLinejoin='round'
+                        >
+                            <path d='M18 15l-6-6-6 6' />
+                        </svg>
+                    </button>
+                </form>
 
                 <span>{optimisticVotes}</span>
 
-                <button
-                    formAction={downvoteFormAction}
-                    disabled={isDownvotePending}
-                >
-                    <svg
-                        xmlns='http://www.w3.org/2000/svg'
-                        width='24'
-                        height='24'
-                        viewBox='0 0 24 24'
-                        fill='none'
-                        stroke='currentColor'
-                        strokeWidth='2'
-                        strokeLinecap='round'
-                        strokeLinejoin='round'
-                    >
-                        <rect width='18' height='18' x='3' y='3' rx='2' />
-                        <path d='M12 8v8' />
-                        <path d='m8 12 4 4 4-4' />
-                    </svg>
-                </button>
-            </form>
+                <form action={downvoteFormAction}>
+                    <button disabled={isDownvotePending} type='submit'>
+                        <svg
+                            xmlns='http://www.w3.org/2000/svg'
+                            viewBox='0 0 24 24'
+                            fill='none'
+                            stroke='currentColor'
+                            strokeLinecap='round'
+                            strokeLinejoin='round'
+                        >
+                            <path d='M6 9l6 6 6-6' />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+
+            <div className='opinion-content'>
+                <header>
+                    <h3>{title}</h3>
+                </header>
+                <p className='opinion-body'>{body}</p>
+                <div className='opinion-meta'>
+                    <span className='user-tag'>
+                        asked by <strong>{userName}</strong>
+                    </span>
+                </div>
+            </div>
         </article>
     )
 }

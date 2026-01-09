@@ -1,192 +1,310 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@400;700&family=Source+Sans+Pro:wght@400;600;700&display=swap');
+
+:root {
+  --so-orange: #f48024;
+  --so-black: #232629;
+  --so-dark-gray: #525960;
+  --so-light-gray: #eff0f1;
+  --so-white: #ffffff;
+  --so-border: #d6d9dc;
+  --so-blue: #0074cc;
+  --so-blue-hover: #0a95ff;
+  --so-bg: #f8f9f9;
+}
 
 * {
   box-sizing: border-box;
 }
 
-html {
-  font-family: 'Poppins', sans-serif;
-}
-
 body {
   margin: 0;
   padding: 0;
-  background-color: #f9f7f3;
-  color: #353331;
+  background-color: var(--so-bg);
+  font-family: 'Source Sans Pro', sans-serif;
+  color: var(--so-black);
+  line-height: 1.5;
 }
 
+/* Header */
 #main-header {
-  text-align: center;
-  background-color: #2e2923;
-  color: #d2cdc6;
-  padding: 3rem;
+  background-color: var(--so-light-gray);
+  border-top: 3px solid var(--so-orange);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
 }
 
 h1 {
-  font-size: 3rem;
-  font-family: 'Rubik', sans-serif;
-  color: #fd9217;
-  margin: 0 0 1rem 0;
+  font-family: 'Roboto Slab', serif;
+  font-size: 1.8rem;
+  color: var(--so-black);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+h1::before {
+  content: " ";
+  display: block;
+  width: 30px;
+  height: 30px;
+  background-color: var(--so-orange);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z'/%3E");
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z'/%3E");
+  mask-repeat: no-repeat;
+  mask-position: center;
+  background-color: var(--so-orange);
 }
 
 #main-header p {
-  max-width: 25rem;
-  margin: 0 auto;
+  color: var(--so-dark-gray);
+  font-size: 0.9rem;
+  margin: 0;
+  max-width: 400px;
+  text-align: right;
 }
 
+/* Main Layout */
 main {
-  max-width: 50rem;
-  margin: 3rem auto;
-  padding: 2rem;
-  border-left: 1px solid #353331;
-  border-right: 1px solid #353331;
+  max-width: 1264px;
+  margin: 2rem auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  /* Sidebar Left, Content Right */
+  gap: 2rem;
+  align-items: start;
 }
 
+@media (max-width: 850px) {
+  main {
+    grid-template-columns: 1fr;
+  }
+
+  #main-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+
+  #main-header p {
+    text-align: center;
+  }
+}
+
+/* New Opinion Form (Sidebar Style) */
 #new-opinion {
-  background-color: #2e2923;
-  color: #f9f7f3;
-  padding: 2rem;
-  border-radius: 8px;
-  box-shadow: 0 0 16px 1px rgba(0, 0, 0, 0.5);
+  background-color: var(--so-white);
+  border: 1px solid var(--so-border);
+  border-radius: 5px;
+  padding: 1.5rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.05);
+  position: sticky;
+  top: 2rem;
 }
 
 #new-opinion h2 {
-  color: #fcc586;
-  margin: 0;
+  font-size: 1.3rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+  color: var(--so-black);
 }
 
 .control-row {
   display: flex;
+  flex-direction: column;
   gap: 1rem;
-}
-
-.control-row .control {
-  flex: 1;
 }
 
 form label {
   display: block;
-  margin-bottom: 0.25rem;
-  font-family: 'Rubik', sans-serif;
-  font-size: 0.85rem;
-  font-weight: bold;
-  color: #d2cdc6;
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 0.4rem;
+  color: var(--so-black);
 }
 
 form input,
 form textarea {
-  display: block;
-  font: inherit;
   width: 100%;
-  padding: 0.5rem;
-  font-family: 'Rubik', sans-serif;
-  border-radius: 4px;
-  border: 1px solid #353331;
-  background-color: #f9f7f3;
-  color: #353331;
+  padding: 0.6rem;
+  border: 1px solid var(--so-border);
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+form input:focus,
+form textarea:focus {
+  outline: none;
+  border-color: var(--so-blue);
+  box-shadow: 0 0 0 4px rgba(0, 116, 204, 0.15);
 }
 
 .actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 1rem;
+  margin-top: 1rem;
 }
 
-form button {
-  font: inherit;
-  padding: 0.5rem 1rem;
-  font-size: 1.25rem;
-  font-family: 'Rubik', sans-serif;
-  font-weight: bold;
-  color: #2e2923;
-  background-color: #fd9217;
-  border: 1px solid #fd9217;
-  border-radius: 4px;
+form button[type='submit'] {
+  width: 100%;
+  background-color: var(--so-blue);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.4);
+  padding: 0.7rem;
+  border-radius: 3px;
+  font-size: 0.9rem;
   cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
-form button:disabled,
-form button:disabled:hover {
-  background-color: #869999;
-  border-color: #869999;
+form button[type='submit']:hover {
+  background-color: var(--so-blue-hover);
+}
+
+form button:disabled {
+  background-color: #add6ff;
   cursor: not-allowed;
 }
 
-form button:hover {
-  background-color: #f97706;
-  border-color: #f97706;
+.errors {
+  background-color: #fdf2f2;
+  border: 1px solid #de4f54;
+  color: #de4f54;
+  padding: 1rem;
+  border-radius: 3px;
+  list-style: none;
+  font-size: 0.85rem;
 }
 
-.errors {
-  list-style: none;
-  color: #fcc586;
-  font-size: 0.85rem;
-  padding: 0;
-  margin-top: 0.5rem;
+/* Opinions List Container */
+#opinions {
+  width: 100%;
+}
+
+#opinions h2 {
+  border-bottom: 1px solid var(--so-border);
+  padding-bottom: 1rem;
+  margin-top: 0;
+  font-size: 1.5rem;
 }
 
 #opinions ul {
   list-style: none;
-  margin: 0;
   padding: 0;
 }
 
+/* List Item Styling */
 #opinions li {
-  margin: 1rem 0;
-  padding: 1rem;
-  border-radius: 4px;
-  background-color: #e9decf;
+  background-color: var(--so-white);
+  border-bottom: 1px solid var(--so-border);
+  padding: 1.5rem;
+  transition: background-color 0.2s ease;
 }
 
-#opinions h3 {
-  font-family: 'Rubik', sans-serif;
-  margin: 0;
-  font-size: 1.25rem;
+#opinions li:hover {
+  background-color: #fdfdfd;
 }
 
-#opinions header p {
-  margin: 0;
-  color: #938c83;
-  font-size: 0.9rem;
-}
-
-#opinions p {
-  font-size: 1.5rem;
-}
-
-.votes {
+/* --- THE FIX IS HERE --- */
+/* We target the 'article' inside the 'li' to make it a flex container */
+#opinions li article {
   display: flex;
-  gap: 0.5rem;
-  margin: 0;
+  gap: 1.5rem;
+  align-items: flex-start;
+  /* Keeps votes at the top */
+}
+
+/* Voting Column */
+.vote-container {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  min-width: 50px;
+  gap: 0.2rem;
+  padding-top: 0.2rem;
+  /* Minor alignment adjustment */
 }
 
-.votes span {
-  display: inline-block;
-  margin-bottom: 0.25rem;
-  font-size: 1rem;
-  color: #f97706;
-  font-weight: bold;
+.vote-container span {
+  font-size: 1.3rem;
+  /* Slightly larger for visibility */
+  font-weight: 600;
+  color: var(--so-dark-gray);
+  margin: 0.2rem 0;
 }
 
-.votes button {
-  padding: 0;
-  color: #a38152;
+.vote-container button {
+  background: none;
+  border: none;
   cursor: pointer;
-  background-color: transparent;
-  border: none;
+  padding: 0;
+  color: var(--so-border);
+  /* Default Gray */
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
 }
 
-.votes button:hover {
-  background-color: transparent;
-  border: none;
-  color: #fd9217;
+.vote-container button svg {
+  width: 36px;
+  height: 36px;
+  stroke-width: 2.5;
 }
 
-.votes button:disabled,
-.votes button:disabled:hover {
-  color: #c2af93;
-  background-color: transparent;
-  border: none;
+.vote-container button:hover {
+  background-color: #fff0d9;
+  color: var(--so-orange);
+}
+
+.vote-container button:disabled {
   cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Opinion Content */
+.opinion-content {
+  flex: 1;
+  /* Takes remaining width */
+}
+
+.opinion-content header h3 {
+  margin: 0 0 0.5rem 0;
+  color: var(--so-blue);
+  font-size: 1.3rem;
+  cursor: pointer;
+  line-height: 1.3;
+}
+
+.opinion-content header h3:hover {
+  color: var(--so-blue-hover);
+}
+
+.opinion-body {
+  font-size: 1rem;
+  color: var(--so-black);
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.opinion-meta {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.user-tag {
+  background-color: #e1ecf4;
+  color: #39739d;
+  padding: 5px 8px;
+  border-radius: 3px;
+  font-size: 0.8rem;
 }

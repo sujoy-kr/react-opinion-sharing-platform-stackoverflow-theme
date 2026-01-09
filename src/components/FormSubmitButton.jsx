@@ -5,7 +5,7 @@ const FormSubmitButton = () => {
     return (
         <p className='actions'>
             <button disabled={pending} type='submit'>
-                {pending ? 'Submitting...' : 'Submit'}
+                {pending ? 'Posting...' : 'Post Your Opinion'}
             </button>
         </p>
     )

@@ -1,39 +1,46 @@
 {
   "opinions": [
     {
-      "id": 1767997910337,
-      "votes": 10,
-      "userName": "sdfsdsddsfdsfsdf",
-      "title": "sdfsdsddsfdsfsdf",
-      "body": "sdfsdsddsfdsfsdf"
+      "id": 1705238400101,
+      "votes": 342,
+      "userName": "EcoWarrior_99",
+      "title": "Nuclear energy is actually the only viable solution for climate change right now",
+      "body": "People are scared of it because of the history, but if you look at the raw data on safety and output per square meter, nothing beats modern nuclear. Solar and wind are great but the battery tech isn't there yet to handle the baseload. We are wasting time demonizing it."
     },
     {
-      "id": 1767997877422,
-      "votes": 0,
-      "userName": "fdsfsddsfsdfdsf",
-      "title": "fdsfsddsfsdfdsf",
-      "body": "fdsfsddsfsdfdsf"
+      "id": 1705238400102,
+      "votes": 815,
+      "userName": "TechOptimist",
+      "title": "AI will not replace developers, it will replace developers who don't use AI",
+      "body": "I'm seeing so much doom and gloom about Devin and GPT-5. The reality is that coding is 10% syntax and 90% problem solving. AI is just a better Stack Overflow. If you are a junior dev, stop panicking and start learning how to prompt engineer."
     },
     {
-      "id": 1767997578066,
-      "votes": 0,
-      "userName": "dsfsdsdsd",
-      "title": "dsfsdsdsd",
-      "body": "dsfsdsdsdfsddsfds"
+      "id": 1705238400103,
+      "votes": -42,
+      "userName": "OfficeManagerBob",
+      "title": "Remote work is killing company culture and we need to return to office",
+      "body": "You cannot replicate the 'water cooler' moments over Zoom. Innovation happens when people bump into each other in the hallway. I think the fully remote experiment has failed and 2026 will be the year everyone goes back to the cubicle."
     },
     {
-      "id": 1,
-      "userName": "Maximilian Schwarzmüller",
-      "title": "Do yourself a favor and learn React!",
-      "body": "React is an amazing JavaScript library!\n\nDespite all it's shortcomings.",
-      "votes": 0
+      "id": 1705238400104,
+      "votes": 56,
+      "userName": "CryptoKing_ETH",
+      "title": "Why Bitcoin hitting $100k doesn't actually matter for adoption",
+      "body": "Everyone focuses on the price action. The real revolution is the underlying ledger technology and smart contracts. Until my grandma can use a wallet without fearing she'll lose her life savings if she forgets a seed phrase, we are still early."
     },
     {
-      "id": 2,
-      "userName": "Maximilian Schwarzmüller",
-      "title": "React has more depth than you might first think!",
-      "body": "React is a great library to learn, but it's not just about the basics. Dive deeper!\nFor example with this course!",
-      "votes": 0
+      "id": 1705238400105,
+      "votes": 128,
+      "userName": "MarsRoverFan",
+      "title": "We should fix Earth before trying to colonize Mars",
+      "body": "I love SpaceX and what they are doing, but the resources required to terraform a dead planet could literally solve world hunger and clean our oceans 10x over. It feels like an escape plan for the ultra-rich rather than a step forward for humanity."
+    },
+    {
+      "id": 1705238400106,
+      "votes": 210,
+      "userName": "UrbanPlanner_Jane",
+      "title": "Cars ruin cities: We need more walkable infrastructure",
+      "body": "I visited Amsterdam last summer and it changed my life. The quiet, the safety, the community feel. Returning to my car-dependent suburb felt depressing. We need to ban cars from city centers entirely."
     }
   ]
 }
